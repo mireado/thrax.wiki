@@ -40,7 +40,7 @@ And here's one for SAMT:
 
 If you have three parallel files called `source`, `target`, and `alignment`, this pipeline will work:
 
-`paste source target alignment | sed 's_\t_ \|\|\|_g' >unified`
+`paste source target alignment | perl -pe 's/\t/ ||| /g' >unified`
 
 ## 5. Write the conf file
 See [[thrax.conf]] for a detailed description.
