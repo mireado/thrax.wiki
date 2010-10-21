@@ -3,3 +3,5 @@ Welcome to the thrax wiki!
 h3. [[Quickstart]]
 
 h3. [[Feature functions]]
+
+h3. [[FAQ]]
