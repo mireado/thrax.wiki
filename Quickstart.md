@@ -1,0 +1,45 @@
+This page is designed to get you up and running using thrax quickly. So let's get started!
+
+## 1. Get the code
+
+This is easy, since you're already on github! Just clone the latest source:
+
+`git clone git://github.com/jweese/thrax.git`
+
+## 2. Set up hadoop
+If you already have access to a hadoop cluster, skip this step. If you don't, please see [[Standalone hadoop]]. If you want to set up a real cluster (not in standalone mode), it's complicated, and we can't help you.
+
+## 3. Compile
+
+You have to set two environment variables in order to get thrax to compile cleanly:
+
+* `$HADOOP` should point to the base of your hadoop installation (where you unpacked the tarball).
+* `$HADOOP_VERSION` should be set to the version number of your hadoop distribution (probably "0.20.2").
+
+We need to set these variables because ant expects `$HADOOP/hadoop-$HADOOP_VERSION-core.jar` to be on the classpath. Once that is done, simply type
+
+`ant hadoop-jar`
+
+to compile the source. Ant should report `BUILD SUCCESSFUL` at the end.
+
+## 4. Prepare your data
+Since hadoop operates on data as *records*, each line of your input file needs to have all of the information necessary for one unit of rule extraction. This means your input file should be full of lines like this:
+
+`source sentence ||| target sentence ||| alignment`
+
+The source sentence is just normalized, tokenized source text. The [[format of the target sentence|Target sentence format]] depends on the type of grammar being extracted: for Hiero grammars, we just need normalized, tokenized text. But for SAMT grammars, the target sentence should be parsed Treebank-style. The alignment should be a whitespace-separated list of ordered pairs of integers, where `i-j` means source words `i` is aligned to target word `j`. Don't forget that the sentences are zero-indexed!
+
+
+## 5. Write the conf file
+See [[thrax.conf]] for a detailed description.
+
+## 6. Run!
+Assuming `$THRAX` points to the root of your thrax distribution,
+
+`$THRAX/thrax --hadoop /path/to/thrax/conf/file`
+
+or
+
+`$THRAX/thrax -H /path/to/thrax/conf/file`
+
+will do the job. Done!
