@@ -1,1 +1,3 @@
 Welcome to the thrax wiki!
+
+h3. [[Quickstart]]
