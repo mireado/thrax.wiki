@@ -13,3 +13,10 @@ Mathematical description.
 **Included in:** `phrase`
 
 For a rule like \( X \to \langle \alpha ;\, \beta \rangle \), let \( c(\cdot) \) be the number of times a particular phrase has been seen among all the extracted rules. Then we calculate \( p(\alpha | \beta) = \frac{c(\alpha,\beta)}{c(\beta)} \) and the value of this feature is \( - \log{ p(\alpha|\beta)} \).
+
+## Probability of target phrase given source phrase
+**Label:** `TargetPhraseGivenSource`
+
+**Included in:** `phrase`
+
+Just as in `SourcePhraseGivenTarget` above, except the calculation is \( - \log{ \frac{c(\alpha,\beta)}{c(\alpha)}} \).
