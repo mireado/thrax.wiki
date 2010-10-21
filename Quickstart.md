@@ -23,12 +23,20 @@ We need to set these variables because ant expects `$HADOOP/hadoop-$HADOOP_VERSI
 to compile the source. Ant should report `BUILD SUCCESSFUL` at the end.
 
 ## 4. Prepare your data
+
 Since hadoop operates on data as *records*, each line of your input file needs to have all of the information necessary for one unit of rule extraction. This means your input file should be full of lines like this:
 
 `source sentence ||| target sentence ||| alignment`
 
-The source sentence is just normalized, tokenized source text. The [[format of the target sentence|Target sentence format]] depends on the type of grammar being extracted: for Hiero grammars, we just need normalized, tokenized text. But for SAMT grammars, the target sentence should be parsed Treebank-style. The alignment should be a whitespace-separated list of ordered pairs of integers, where `i-j` means source words `i` is aligned to target word `j`. Don't forget that the sentences are zero-indexed!
+The source sentence is just normalized, tokenized source text. The format of the target sentence depends on the type of grammar being extracted: for Hiero grammars, we just need normalized, tokenized text. But for SAMT grammars, the target sentence should be parsed Treebank-style. The alignment should be a whitespace-separated list of ordered pairs of integers, where `i-j` means source word `i` is aligned to target word `j`. Don't forget that the sentences are zero-indexed!
 
+Here's an example appropriate for Hiero extraction:
+
+`wiederaufnahme der sitzungsperiode ||| resumption of the session ||| 0-0 1-1 1-2 2-3`
+
+And here's one for SAMT:
+
+`{mnh dAn$ kw dATkA nhyN dyty rhy . ||| (S (NP (NNP Amna)) (VP (VBD used) (S (VP (TO to) (VP (RB not) (VB poke) (NP (NN Danish)))))) (. .)) ||| 5-1 3-4 0-0 6-1 1-5 4-3 7-6 2-2`
 
 ## 5. Write the conf file
 See [[thrax.conf]] for a detailed description.
