@@ -9,7 +9,10 @@ Thrax is controlled by a configuration file. Usually, we call it thrax.conf, but
 ### GRAMMAR OPTIONS
 ###
 
+# Make sure that these two are consistent
 grammar     samt    # or hiero
+english-is-parsed   true    # must be true for SAMT and false for Hiero
+
 # default-nt    X   # X is the default anyway
 
 # not only do these next six options have the suggested values as given
@@ -50,7 +53,6 @@ hadoop-work-dir file:///tmp/thrax/hadoop-work # where to hold files
 # you MUST set this option for Hadoop mode. In Java mode, it is not necessary,
 # but if you want to use a single file for input, set unified-input to true.
 input-file  example/nist09.unified.1
-english-is-parsed   true    # must be true for SAMT and false for Hiero
 
 output  example/nist09.ur-en.grammar.1      # 'stdout' or empty will
                                             # print to stdout.
