@@ -38,6 +38,10 @@ And here's one for SAMT:
 
 `{mnh dAn$ kw dATkA nhyN dyty rhy . ||| (S (NP (NNP Amna)) (VP (VBD used) (S (VP (TO to) (VP (RB not) (VB poke) (NP (NN Danish)))))) (. .)) ||| 5-1 3-4 0-0 6-1 1-5 4-3 7-6 2-2`
 
+If you have three parallel files called `source`, `target`, and `alignment`, this pipeline will work:
+
+`paste source target alignment | sed 's_\t_ \|\|\|_g' >unified`
+
 ## 5. Write the conf file
 See [[thrax.conf]] for a detailed description.
 
