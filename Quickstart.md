@@ -18,7 +18,7 @@ You have to set two environment variables in order to get thrax to compile clean
 
 We need to set these variables because ant expects `$HADOOP/hadoop-$HADOOP_VERSION-core.jar` to be on the classpath. Once that is done, simply type
 
-`ant hadoop-jar`
+`ant jar`
 
 to compile the source. Ant should report `BUILD SUCCESSFUL` at the end.
 
