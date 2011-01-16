@@ -20,18 +20,44 @@ english-is-parsed   true    # must be true for SAMT and false for Hiero
 # Thrax's default values! You could comment them out and the resulting grammar
 # would be identical.
 
-initial-phrase-length   10  # maximum length of initial phrase pairs
-rule-source-length      5   # maximum number of symbols on rule's source side
+initial-phrase-length   10  # maximum length of initial phrase pairs (NT span)
 arity                   2   # maximum number of NTs in a rule
 lexicality              1   # minimum number of aligned terminals in a rule
 adjacent-nts    false   # allow adjacent nonterminals on source side
 loose           false   # allow unaligned words at boundaries of phrases
 
-features        phrase lex samt  # a whitespace seperated list of features
-                                 # in this example, the features are phrase
-                                 # translation probability
-                                 # and lexical probability
-                                 # and SAMT-style binary features
+allow-abstract-rules    false   # allow rules with no terminals on RHS
+allow-nonlexical-x      false   # allow the default NT in rules that have
+                                # NTs on the right hand side
+
+nonlex-source-length    5   # maximum number of symbols on nonlexical rule
+                            # source side
+nonlex-target-length    5   # as above, but counting on the target side
+nonlex-source-words     5   # maximum number of terminals on nonlexical rule
+                            # source side
+nonlex-target-words     5   # as above, but counting on the target side
+
+rule-span-limit         12  # span limit for rule length
+
+# how to assign constituent labels to spans covered by unary rules
+# bottom: use the bottom-most label
+# top: use top-most label
+# all: use one label that is a combination of all the covering constituents
+unary-category-handler  bottom
+# allow concatenation of three labels to cover a span
+allow-double-plus       true
+
+phrase-penalty  2.718
+
+# a whitespace seperated list of features
+# in this example, the features are phrase translation probability,
+# lexical probability, wether the rule has no NTs, or only NTs, wether the
+# nonterminals are adjacent on the source side, whether default NT is used
+# in the rule, whether the rule has source side terminals but no target side
+# terminals (or vice-versa), whether the rule is monotonic or has reordering,
+# and finally phrase penalty.
+features        e2fphrase f2ephrase lexprob lexical abstract adjacent x-rule source-terminals-without-target target-terminals-without-source monotonic phrase-penalty
+
 
 output-format   joshua  # the only option and default
                         # later we will want to add formats for other decoders
@@ -46,34 +72,17 @@ label-feature-scores true   # label feature scores?
 
 work-dir /tmp/thrax # where to hold intertmediate files on
                     # local disk
+                    # the default is ./thrax_tmp
+
+# the default for this work dir is thrax_run_YYYY_MM_DD_hhmmss
 hadoop-work-dir file:///tmp/thrax/hadoop-work # where to hold files
                                               # such as job output
                                               # on the hadoop cluster
 
-# you MUST set this option for Hadoop mode. In Java mode, it is not necessary,
-# but if you want to use a single file for input, set unified-input to true.
 input-file  example/nist09.unified.1
 
 output  example/nist09.ur-en.grammar.1      # 'stdout' or empty will
                                             # print to stdout.
 
 gzip    false                       # gzip the output?
-
-###
-### JAVA MODE OPTIONS
-###
-
-threads     1       # number of threads of execution
-queue-size  100     # size of sentence queue to hold in memory before blocking
-
-# if your parallel corpus is in only one file, set this to true and put
-# the file name as input-file
-unified-input   false
-
-# if unified-input is false, set these file paths
-source      example/nist09.ur.1     # the source side of the corpus
-# target    path/to/target/file     # plain-text target side (for Hiero)
-parse       example/nist09.en.1             # parsed target side
-alignment   example/nist09.alignments.1
-# alignment-format    berkeley                # the only option and default
 ```
