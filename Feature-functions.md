@@ -65,3 +65,20 @@ Just as in `SourcePhraseGivenTarget` above, except the calculation is \( - \log{
 **Label:** `PhrasePenalty`
 
 **Name:** `phrase-penalty`
+
+## Number of terminals on target side
+**Label:** `TargetWords`
+
+**Name:** `target-word-count`
+
+## Rarity penalty
+**Label:** `RarityPenalty`
+
+**Name:** `rarity`
+
+\( = \exp( 1 - c(r)) \)
+
+## Number of unaligned words in rule
+**Label:** `UnalignedSource`, `UnalignedTarget`
+
+**Name:** `unaligned-count`
