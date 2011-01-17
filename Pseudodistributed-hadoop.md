@@ -45,3 +45,16 @@ Start the daemons:
 `$HADOOP/bin/start-all.sh`
 
 And now you're ready to run some hadoop jobs!
+
+## Running
+1. Copy your data to the "distributed" filesystem:
+`hadoop fs -put corpus.unified input`
+2.
+    1. In your [[thrax.conf]], the `hadoop-work-dir` key should be set relative to a "home" directory you have on the distributed filesystem. Do **not** use the default `file://` prefix! Leaving this key blank will let thrax use a sensible default: `./thrax_run_YYYY_MM_DD_hhmmss`.
+    2. The `work-dir` still refers to the local filesystem; somewhere in `/tmp` is fine to use.
+    3. The `input-file` works similarly to `hadoop-work-dir`; it is relative to the distributed filesystem. Since you just copied it with `hadoop fs -put`, you know exactly where it is sitting. In the example from number 1, you would set this key to `input`.
+3. Run! It's exactly the same command: `$THRAX/thrax <config>`
+
+## Cleanup
+
+You can stop the daemons with `$HADOOP/bin/stop-all.sh`.
