@@ -1,5 +1,7 @@
 What if you don't have access to a hadoop cluster? Does that mean you can't use thrax? Of course you can use it! (It'll just take a lot longer.) Hadoop can be run in standalone mode on a single computer. You might say it defeats the purpose of using hadoop in the first place, but it does give you some nice things for free, like sorting records on disk and things like that. So let's get started setting up a standalone hadoop install.
 
+For a happy medium between standalone and a full cluster, see [[pseudodistributed hadoop]].
+
 ## 1. Get hadoop
 It's quite easy to get everything you need in one tarball. Here's one link:
 
