@@ -4,7 +4,7 @@ This page is designed to get you up and running using thrax quickly. So let's ge
 
 This is easy, since you're already on github! Just clone the latest source:
 
-`git clone git://github.com/jweese/thrax.git`
+`git clone https://github.com/jweese/thrax.git`
 
 ## 2. Set up hadoop
 If you already have access to a hadoop cluster, skip this step. If you don't, please see [[Standalone hadoop]]. If you want to set up a real cluster (not in standalone mode), it's complicated, and we can't help you.
