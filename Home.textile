@@ -4,6 +4,6 @@ h3. [[Quickstart]]
 
 h3. [[Feature functions]]
 
-h3. [[Instructions for qsub]]
+h3. [[Instructions for qsub|qsub]]
 
 h3. [[FAQ]]
