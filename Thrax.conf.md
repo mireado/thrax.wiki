@@ -1,4 +1,4 @@
-Thrax is controlled by a configuration file. Usually, we call it thrax.conf, but you can call it whatever you want. This configuration file needs to be passed as a command-line parameter to thrax. There are some examples is the current distribution at `example/hiero.conf` and `example/samt.conf`.
+Thrax is controlled by a configuration file. Usually, we call it thrax.conf, but you can call it whatever you want. This configuration file needs to be passed as a command-line parameter to thrax. There are some examples in the current distribution at `example/hiero.conf` and `example/samt.conf`.
 
 ```cfg
 # this is an example Thrax configuration file
