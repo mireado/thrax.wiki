@@ -29,3 +29,19 @@ In `$HADOOP/conf/mapred-site.xml`:
     </property>
 ```
 
+## Set up passphraseless ssh
+
+`ssh-keygen -t dsa -P ''  -f ~/.ssh/id_dsa`
+
+`cat ~/.ssh/id_dsa.pub >>~/.ssh/authorized_keys`
+
+## Preparing the "grid"
+Format the new filesystem:
+
+`$HADOOP/bin/hadoop namenode -format`
+
+Start the daemons:
+
+`$HADOOP/bin/start-all.sh`
+
+And now you're ready to run some hadoop jobs!
