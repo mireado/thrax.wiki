@@ -5,28 +5,42 @@ Hadoop can also run in pseudo-distributed mode. It still runs on one machine, bu
 You should set some extra configuration parameters. In `$HADOOP/conf/core-site.xml`:
 
 ```xml
-    <property>
-        <name>fs.default.name</name>
-        <value>hdfs://localhost:9000</value>
-    </property>
+    <configuration>
+        <property>
+            <name>fs.default.name</name>
+            <value>hdfs://localhost:9000</value>
+        </property>
+    </configuration>
 ```
 
 In `$HADOOP/conf/hdfs-site.xml`:
 
 ```xml
-    <property>
-        <name>dfs.replications</name>
-        <value>1</value>
-    </property>
+    <configuration>
+        <property>
+            <name>dfs.replications</name>
+            <value>1</value>
+        </property>
+    </configuration>
 ```
 
-In `$HADOOP/conf/mapred-site.xml`:
+In `$HADOOP/conf/mapred-site.xml` (`mapred.tasktracker.{map,reduce}.tasks.maximum` set the maximum number of concurrent map and reduce tasks):
 
 ```xml
-    <property>
-        <name>mapred.job.tracker</name>
-        <value>localhost:9001</value>
-    </property>
+    <configuration>
+        <property>
+            <name>mapred.tasktracker.map.tasks.maximum</name>
+            <value>4</value>
+        </property>
+        <property>
+            <name>mapred.tasktracker.reduce.tasks.maximum</name>
+            <value>4</value>
+        </property>
+        <property>
+            <name>mapred.job.tracker</name>
+            <value>localhost:9001</value>
+        </property>
+    </configuration>
 ```
 
 ## Set up passphraseless ssh
