@@ -14,11 +14,15 @@ If using the `lexprob` feature, extract word-level lexical probabilities.
 
 Java is so verbose.
 
+**Parallelization:** extraction and word-level lexical probabilities can all be run at the same time.
+
 Run map-reduce jobs for the features that need it. For each such feature:
 
 `$ hadoop jar bin/thrax.jar edu.jhu.thrax.hadoop.tools.FeatureTool <work directory> <feature>`
 
 In the above case, the feature is the name as it is written in the [[thrax.conf]] file.
+
+Another **parallelization advantage**: assuming that the extraction and word-level tasks are finished, all of these feature tasks can be run in parallel without any problems!
 
 The final step is to aggregate everything together!
 
