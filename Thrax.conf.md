@@ -5,6 +5,8 @@ Thrax is controlled by a configuration file. Usually, we call it thrax.conf, but
 # <- this symbol indicates a comment
 # each line should be a key-value pair separated by whitespace
 
+input-file  example/nist09.unified.1
+
 # Make sure that these two are consistent
 grammar     samt    # or hiero
 english-is-parsed   true    # must be true for SAMT and false for Hiero
@@ -61,6 +63,4 @@ output-format   joshua  # the only option and default
 
 label-feature-scores true   # label feature scores?
                             # each score will be output as name=score
-
-input-file  example/nist09.unified.1
 ```
