@@ -14,13 +14,17 @@ If you already have access to a hadoop cluster, skip this step. If you don't, pl
 You have to set two environment variables in order to get thrax to compile cleanly:
 
 * `$HADOOP` should point to the base of your hadoop installation (where you unpacked the tarball).
-* `$HADOOP_VERSION` should be set to the version number of your hadoop distribution (probably "0.20.2").
+* `$AWS_SDK` should point to the installation directory for the Amazon Web Services SDK. (See [[running on Amazon Elastic MapReduce]]. For the moment, the SDK is still a compile-time requirement, even if you never use Amazon.)
 
 We need to set these variables because ant expects `$HADOOP/hadoop-$HADOOP_VERSION-core.jar` to be on the classpath. Once that is done, simply type
 
-`ant jar`
+`ant`
 
 to compile the source. Ant should report `BUILD SUCCESSFUL` at the end.
+
+If you will want to use AWS, the command is 
+
+`ant amazon`
 
 ## 4. Prepare your data
 
