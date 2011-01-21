@@ -5,10 +5,6 @@ Thrax is controlled by a configuration file. Usually, we call it thrax.conf, but
 # <- this symbol indicates a comment
 # each line should be a key-value pair separated by whitespace
 
-###
-### GRAMMAR OPTIONS
-###
-
 # Make sure that these two are consistent
 grammar     samt    # or hiero
 english-is-parsed   true    # must be true for SAMT and false for Hiero
@@ -66,23 +62,5 @@ output-format   joshua  # the only option and default
 label-feature-scores true   # label feature scores?
                             # each score will be output as name=score
 
-###
-### FILE OPTIONS
-###
-
-work-dir /tmp/thrax # where to hold intertmediate files on
-                    # local disk
-                    # the default is ./thrax_tmp
-
-# the default for this work dir is thrax_run_YYYY_MM_DD_hhmmss
-hadoop-work-dir file:///tmp/thrax/hadoop-work # where to hold files
-                                              # such as job output
-                                              # on the hadoop cluster
-
 input-file  example/nist09.unified.1
-
-output  example/nist09.ur-en.grammar.1      # 'stdout' or empty will
-                                            # print to stdout.
-
-gzip    false                       # gzip the output?
 ```
