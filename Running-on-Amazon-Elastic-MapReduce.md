@@ -4,7 +4,11 @@ Follow this [tutorial](http://aws.amazon.com/articles/Java/3586) through section
 
 ## 2. Get the AWS Java SDK
 
-Download the SDK [here](http://aws.amazon.com/sdkforjava/), and add the `.jar` file to your classpath.
+You will need the SDK to compile Thrax.  Download the SDK [here](http://aws.amazon.com/sdkforjava/), and set the environment variable AWS_SDK to the directory you unpacked to.  e.g.,
+
+    $ wget http://ds60ft5bv5jal.cloudfront.net/aws-java-sdk-1.1.3.zip
+    $ unzip aws-java-sdk-1.1.3.zip
+    $ export AWS_SDK=$(pwd)/aws-java-sdk-1.1.3
 
 ## 3. Set up credentials
 
