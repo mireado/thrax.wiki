@@ -10,8 +10,8 @@ Download the SDK [here](http://aws.amazon.com/sdkforjava/), and add the `.jar` f
 
 Create `AwsCredentials.properties` file and add your AWS secret and access keys:
 
-    `#Insert your AWS Credentials from http://aws.amazon.com/security-credentials`
-    `secretKey=`
-    `accessKey=`
+    #Insert your AWS Credentials from http://aws.amazon.com/security-credentials
+    secretKey=
+    accessKey=
 
 and place the file anywhere in your classpath.
