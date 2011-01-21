@@ -48,6 +48,6 @@ See [[thrax.conf]] for a detailed description.
 ## 6. Run!
 Assuming `$THRAX` points to the root of your thrax distribution,
 
-`$THRAX/thrax /path/to/thrax/conf/file`
+`hadoop jar $THRAX/bin/thrax.jar /path/to/thrax/conf/file`
 
 will do the job. Done!
