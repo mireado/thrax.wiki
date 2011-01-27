@@ -9,7 +9,16 @@ This is easy, since you're already on github! Just clone the latest source:
 ## 2. Set up hadoop
 If you already have access to a hadoop cluster, skip this step. If you don't, please see [[Standalone hadoop]]. If you want to set up a real cluster (not in standalone mode), it's complicated, and we can't help you.
 
-## 3. Compile
+## 3. Set up AWS
+
+You will need the SDK to compile Thrax.  Download the SDK [here](http://aws.amazon.com/sdkforjava/), and set the environment variable AWS_SDK to the directory you unpacked to.  e.g.,
+
+    $ wget http://ds60ft5bv5jal.cloudfront.net/aws-java-sdk-1.1.3.zip
+    $ unzip aws-java-sdk-1.1.3.zip
+    # for bash
+    $ export AWS_SDK=$(pwd)/aws-java-sdk-1.1.3
+
+## 4. Compile
 
 You have to set two environment variables in order to get thrax to compile cleanly:
 
@@ -18,15 +27,11 @@ You have to set two environment variables in order to get thrax to compile clean
 
 We need to set these variables because ant expects `$HADOOP/hadoop-$HADOOP_VERSION-core.jar` to be on the classpath. Once that is done, simply type
 
-`ant`
+    ant
 
 to compile the source. Ant should report `BUILD SUCCESSFUL` at the end.
 
-If you will want to use AWS, the command is 
-
-`ant amazon`
-
-## 4. Prepare your data
+## 5. Prepare your data
 
 Since hadoop operates on data as *records*, each line of your input file needs to have all of the information necessary for one unit of rule extraction. This means your input file should be full of lines like this:
 
