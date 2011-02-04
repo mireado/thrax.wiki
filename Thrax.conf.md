@@ -7,6 +7,12 @@ Thrax is controlled by a configuration file. Usually, we call it thrax.conf, but
 
 input-file  example/nist09.unified.1
 
+# size to chunk input file for parallelization, in bytes (here 4M)
+# this can make a significant difference to extraction performance
+# by default, hadoop's split size is larger than a normal corpus size.
+# we make it smaller to force hadoop to parallelize the extraction
+max-split-size    4194304
+
 # Make sure that these two are consistent
 grammar     samt    # or hiero
 english-is-parsed   true    # must be true for SAMT and false for Hiero
