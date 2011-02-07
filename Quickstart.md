@@ -60,3 +60,5 @@ Assuming `$THRAX` points to the root of your thrax distribution,
     hadoop jar $THRAX/bin/thrax.jar /path/to/thrax/conf/file [output directory]
 
 will do the job. Done!
+
+## (7. Create a [[glue grammar]])
