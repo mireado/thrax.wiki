@@ -18,6 +18,7 @@ grammar     samt    # or hiero
 english-is-parsed   true    # must be true for SAMT and false for Hiero
 
 # default-nt    X   # X is the default anyway
+# goal-symbol   GOAL    # NT to use in the glue grammar (GOAL is default)
 
 # not only do these next six options have the suggested values as given
 # in Chiang's "Hierarchical Phrase-based Translation" (CL), they are also
@@ -59,8 +60,8 @@ phrase-penalty  2.718
 # nonterminals are adjacent on the source side, whether default NT is used
 # in the rule, whether the rule has source side terminals but no target side
 # terminals (or vice-versa), whether the rule is monotonic or has reordering,
-# and finally phrase penalty.
-features        e2fphrase f2ephrase lexprob lexical abstract adjacent x-rule source-terminals-without-target target-terminals-without-source monotonic phrase-penalty
+# phrase penalty and glue rule indicator.
+features        e2fphrase f2ephrase lexprob lexical abstract adjacent x-rule source-terminals-without-target target-terminals-without-source monotonic phrase-penalty glue-rule
 
 
 output-format   joshua  # the only option and default
