@@ -43,6 +43,7 @@ nonlex-source-words     5   # maximum number of terminals on nonlexical rule
 nonlex-target-words     5   # as above, but counting on the target side
 
 rule-span-limit         12  # span limit for rule length
+allow-full-sentence-rules    false  # ignore span limit if the rule spans an entire sentence
 
 # how to assign constituent labels to spans covered by unary rules
 # bottom: use the bottom-most label
