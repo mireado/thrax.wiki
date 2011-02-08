@@ -12,4 +12,4 @@ To create the glue grammar, type
 
 `$THRAX/scripts/create_glue_grammar.sh <conf file> <grammar >glue.grammar`
 
-As you see, the utility reads the main grammar from stdin and prints the glue grammar to stdout. We are doing some basic redirection here.
+As you see, the utility reads the main grammar from stdin and prints the glue grammar to stdout.
