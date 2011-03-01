@@ -1,3 +1,9 @@
+These are instructions for how to run a job using Amazon elastic mapreduce.
+
+# Do all this once
+
+Otherwise, skip to "the real stuff."
+
 ## Set up Thrax
 
 Set up Thrax as described in the [[QuickStart]].  Let $THRAX be the root directory of your Thrax installation.
@@ -24,45 +30,65 @@ The jar file includes this file, so rebuild it by typing:
 
 This will place a new jar file with your credentials in `$THRAX/bin/thrax.jar`, so that it can be accessed when running on Amazon's Elastic Mapreduce.
 
-## Create a bucket
+## Get s3cmd
 
-Create a bucket on Amazon S3 (e.g., through the [AWS console](https://console.aws.amazon.com/s3/home).  Bucket names share a global namespace.  Here, we assume you've named your bucket `BUCKET`.
+`s3cmd` is a command-line interface to Amazon's S3 cloud-storage. It's easy to get: just point your browser at
 
-## Upload jar and input files
+    http://sourceforge.net/projects/s3tools/files/s3cmd/1.0.0/s3cmd-1.0.0.tar.gz/download
 
-Upload the jar file and your input alignment file to Amazon S3.  You can do this via the AWS management console above, using a program like [Transmit](http://www.panic.com/transmit/), or using Hadoop.  Assuming your file is named `input-file`, you could do it with Hadoop by typing:
+then unpack the tarball. You should add the unpacked folder to your $PATH.
 
-    $HADOOP/bin/hadoop fs -put $THRAX/bin/thrax.jar s3n://ACCESSKEY:SECRETKEY@BUCKET/
-    $HADOOP/bin/hadoop fs -put input-file s3n://ACCESSKEY:SECRETKEY@BUCKET/
+## Get elastic-mapreduce command-line tools
 
-This would place the file at the root of the bucket.
+`elastic-mapreduce` is a command-line interface to Amazon's elastic mapreduce. s3cmd above is just for putting and getting from files from an S3 bucket; this command will let you actually start a mapreduce job from the command line. Go to
 
-## Upload configuration file
+    http://aws.amazon.com/code/Elastic-MapReduce/2264
 
-Edit and upload your thrax configuration file.  The `input-file` parameter needs to point to the S3 URI of your file (uploaded in the previous step), e.g.,
+and click download, then unpack the resulting tarball. Again, we recommend you put the folder on your $PATH.
 
-    input-file    s3n://BUCKET/input-file
+## Create a credentials file
 
-Assuming it is named `thrax.conf`, you can upload it with:
+Yes, another one. This one is for use with elastic mapreduce command line utility. It is a JSON file that looks like this:
+    {
+    "access_id": "ACCESSMGHP552ZFMYKEY",
+    "private_key": "r3g345dsfhnEMjOm5ysupersecretkeyLgKGFDRGRRDfdgsdfjOM",
+    "keypair": "my_ssh_key",
+    "key-pair-file": "/home/jonny/ec2/my_ssh_key.pem",
+    "region": "us-east-1"
+    }
 
-    $HADOOP/bin/hadoop fs -put thrax.conf s3n://ACCESSKEY:SECRETKEY@BUCKET/
+## Create a bucket (if you haven't already)
 
-## Create an Amazon Elastic Mapreduce job
+    $ s3cmd mb BUCKET
 
- You can create a new Elastic Mapreduce job using the AWS console or from the command line.  To do it using the console, click on "Create a New Job Flow".  Choose a custom jar file.  For the jar location, use
+Don't forget that bucket names have to be unique.
 
-    s3n://BUCKET/thrax.jar
+# Now the real stuff
 
-For the jar arguments, use
+## Add some keys to your thrax.conf
 
-    s3n://BUCKET/thrax.conf s3n://BUCKET/
+    # the output path on S3
+    amazon-work s3://BUCKET/my-thrax-run
+    # where the thrax.jar will be put on S3
+    amazon-jar s3://BUCKET/thrax.jar
+    # number of nodes to request
+    amazon-num-instances    1
+    # node type
+    amazon-instance-type    m1.small
 
-The first argument points to the location of the configuration file, and the second argument specifies where the hadoop output should be placed.  Thrax will create a directory name within that bucket with a name something like `thrax_run_Thu_Jan_27_13_45_29_UTC_2011`.
+Also, change your `input-file` key to point somewhere on your bucket.
 
-## Collect the results
+    input-file    s3://BUCKET/europarl.unified
 
-Once the job is finished, find the name of the directory hadoop placed its output files in, and use hadoop to retrieve the grammar:
+## Run the script
 
-    $HADOOP/bin/hadoop fs -getmerge 's3n://ACCESSKEY:SECRETKEY@BUCKET/RUNDIR/final/*' grammar
+    $ $THRAX/scripts/run_on_amazon.sh thrax.conf credentials.json
 
-This will place the grammar in a file named `grammar`.
+Here's what the script does:
+
+1. uploads your conf file to `amazon-work/thrax.conf`
+2. tries to upload thrax.jar to `amazon-jar` (it will ask permission to overwrite)
+3. checks to make sure the input file exists (if not, it will prompt you for the local path, then upload it to the bucket at `input-file`)
+4. starts an elastic mapreduce job of `amazon-num-instances` nodes of type `amazon-instance-type`
+
+The logs will all be written to `amazon-work/logs`, and the pieces of the final grammar will be at `amazon-work/final`.
