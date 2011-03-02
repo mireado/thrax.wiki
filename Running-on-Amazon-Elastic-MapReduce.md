@@ -71,9 +71,9 @@ Don't forget that bucket names have to be unique.
     amazon-work s3://BUCKET/my-thrax-run
     # where the thrax.jar will be put on S3
     amazon-jar s3://BUCKET/thrax.jar
-    # number of nodes to request
+    # number of nodes to request (default 5)
     amazon-num-instances    1
-    # node type
+    # node type (default m1.small)
     amazon-instance-type    m1.small
 
 Also, change your `input-file` key to point somewhere on your bucket.
