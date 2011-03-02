@@ -50,10 +50,10 @@ and click download, then unpack the resulting tarball. Again, we recommend you p
 
 Yes, another one. This one is for use with elastic mapreduce command line utility. It is a JSON file that looks like this:
     {
-    "access_id": "ACCESSMGHP552ZFMYKEY",
-    "private_key": "r3g345dsfhnEMjOm5ysupersecretkeyLgKGFDRGRRDfdgsdfjOM",
-    "keypair": "my_ssh_key",
-    "key-pair-file": "/home/jonny/ec2/my_ssh_key.pem",
+    "access_id": "<insert your AWS access id here>",
+    "private_key": "<insert your AWS secret access key here>",
+    "keypair": "<insert the name of your Amazon ec2 key-pair here>",
+    "key-pair-file": "<The region where you wish to launch your job flows. Should be one of us-east-1, us-west-1 or eu-west-1>",
     "region": "us-east-1"
     }
 
