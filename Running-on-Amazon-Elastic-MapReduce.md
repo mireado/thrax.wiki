@@ -61,7 +61,7 @@ Yes, another one. This one is for use with elastic mapreduce command line utilit
 
     $ s3cmd mb BUCKET
 
-Don't forget that bucket names have to be unique.
+Amazon's bucket names use a global namespace shared by all users of the service, so choose something that no one else is likely to have chosen.
 
 # Now the real stuff
 
