@@ -22,7 +22,7 @@ If your secret key has slashes in it, you may want to regenerate it, as there ar
 Edit the file `$THRAX/AwsCredentials.properties`, filling in your access key ID and secret access key.  It will look like this:
 
     accessKey=022QF06E7MXBSAMPLE
-    secretyKey=WcrlUX5JEDGM/SAMPLE/aVmYvHNif5zB+d9+ct
+    secretKey=WcrlUX5JEDGM/SAMPLE/aVmYvHNif5zB+d9+ct
 
 The jar file includes this file, so rebuild it by typing:
 
