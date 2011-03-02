@@ -44,7 +44,11 @@ then unpack the tarball. You should add the unpacked folder to your $PATH.
 
     http://aws.amazon.com/code/Elastic-MapReduce/2264
 
-and click download, then unpack the resulting tarball. Again, we recommend you put the folder on your $PATH.
+and click download, or download it directly from
+
+    http://elasticmapreduce.s3.amazonaws.com/elastic-mapreduce-ruby.zip
+
+then unpack the resulting tarball (Warning: tarbomb). Again, we recommend you put the folder on your $PATH.
 
 ## Create a credentials file
 
