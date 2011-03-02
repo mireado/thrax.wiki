@@ -53,8 +53,8 @@ Yes, another one. This one is for use with elastic mapreduce command line utilit
     "access_id": "<insert your AWS access id here>",
     "private_key": "<insert your AWS secret access key here>",
     "keypair": "<insert the name of your Amazon ec2 key-pair here>",
-    "key-pair-file": "<The region where you wish to launch your job flows. Should be one of us-east-1, us-west-1 or eu-west-1>",
-    "region": "us-east-1"
+    "key-pair-file": "<insert the path to the .pem file for your Amazon ec2 key pair here>",
+    "region": "<The region where you wish to launch your job flows. Should be one of us-east-1, us-west-1 or eu-west-1>"
     }
 
 ## Create a bucket (if you haven't already)
