@@ -1,3 +1,15 @@
+```cfg	 	
+# this is an example Thrax configuration file	 	
+# <- this symbol indicates a comment	 	
+# each line should be a key-value pair separated by whitespace
+
+input-file  example/nist09.unified.1
+
+# size to chunk input file for parallelization, in bytes (here 4M)
+# this can make a significant difference to extraction performance
+# by default, hadoop's split size is larger than a normal corpus size. 	
+# we make it smaller to force hadoop to parallelize the extraction	 	
+max-split-size    4194304
 
 grammar     samt    # or hiero
 # for SAMT, at least one of these has to be true
