@@ -1,21 +1,10 @@
-Thrax is controlled by a configuration file. Usually, we call it thrax.conf, but you can call it whatever you want. This configuration file needs to be passed as a command-line parameter to thrax. There are some examples in the current distribution at `example/hiero.conf` and `example/samt.conf`.
 
-```cfg
-# this is an example Thrax configuration file
-# <- this symbol indicates a comment
-# each line should be a key-value pair separated by whitespace
-
-input-file  example/nist09.unified.1
-
-# size to chunk input file for parallelization, in bytes (here 4M)
-# this can make a significant difference to extraction performance
-# by default, hadoop's split size is larger than a normal corpus size.
-# we make it smaller to force hadoop to parallelize the extraction
-max-split-size    4194304
-
-# Make sure that these two are consistent
 grammar     samt    # or hiero
-english-is-parsed   true    # must be true for SAMT and false for Hiero
+# for SAMT, at least one of these has to be true
+source-is-parsed   false
+target-is-parsed   true 
+
+target-is-samt-syntax    true  
 
 # default-nt    X   # X is the default anyway
 # goal-symbol   GOAL    # NT to use in the glue grammar (GOAL is default)
