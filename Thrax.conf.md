@@ -18,6 +18,8 @@ target-is-parsed   true
 
 target-is-samt-syntax    true  
 
+min-rule-count  2    # the minimum number of times a rule must be seen in the corpus before we keep it
+
 # default-nt    X   # X is the default anyway
 # goal-symbol   GOAL    # NT to use in the glue grammar (GOAL is default)
 
