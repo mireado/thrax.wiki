@@ -18,6 +18,7 @@ to unpack it.
 **The short version:** set the three properties listed below to directories where you have lots of free hard disk space.
 
 Hadoop is ready to run in standalone mode essentially as soon as you unpack it. But since standalone mode is really meant for small-scale testing, and not for production usage, you have to make some changes in the configuration if you want to use it with a large dataset. The configuration file you need to change is `$HADOOP/conf/mapred-site.xml`. Here's how mine looks:
+
 ```xml
 
 <?xml version="1.0"?>
