@@ -68,6 +68,7 @@ To find your key pair go to https://console.aws.amazon.com/ec2/home?#s=KeyPairs
 
 ## Set up the s3cmd
 It'll ask for a GPG program; you can leave this blank.
+
     $ s3cmd --configure
 
 
