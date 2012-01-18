@@ -19,12 +19,12 @@ If your secret key has slashes in it, you may want to regenerate it, as there ar
 
 ## Re-create the jar
 
-First set these three environment variables: HADOOP, AWS_SDK (both of which can point to the joshua/lib folder) and the HADOOP_VERSION (0.20.203.0).
-
 Edit the file `$THRAX/AwsCredentials.properties`, filling in your access key ID and secret access key.  It will look like this:
 
     accessKey=022QF06E7MXBSAMPLE
     secretKey=WcrlUX5JEDGM/SAMPLE/aVmYvHNif5zB+d9+ct
+
+Then make sure these three environment variables are set: HADOOP, AWS_SDK (both of which can point to the joshua/lib folder) and the HADOOP_VERSION (0.20.203.0).
 
 The jar file includes this file, so rebuild it by typing:
 
