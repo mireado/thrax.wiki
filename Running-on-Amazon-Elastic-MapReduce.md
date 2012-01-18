@@ -55,6 +55,7 @@ then unpack the resulting tarball (Warning: tarbomb). Again, we recommend you pu
 ## Create a credentials file
 
 Yes, another one. This one is for use with elastic mapreduce command line utility. It is a JSON file that looks like this:
+
     {
     "access_id": "<insert your AWS access id here>",
     "private_key": "<insert your AWS secret access key here>",
