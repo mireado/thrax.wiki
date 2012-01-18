@@ -64,7 +64,7 @@ Yes, another one. This one is for use with elastic mapreduce command line utilit
     "region": "<The region where you wish to launch your job flows. Should be one of us-east-1, us-west-1 or eu-west-1>"
     }
 
-To find your key pair go to https://aws-portal.amazon.com/gp/aws/developer/account/index.html?action=access-key
+To find your key pair go to https://console.aws.amazon.com/ec2/home?#s=KeyPairs
 
 ## Create a bucket (if you haven't already)
 
