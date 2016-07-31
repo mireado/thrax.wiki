@@ -1,10 +1,11 @@
-Welcome to the thrax wiki!
+thrax 한국어 위키에 오신 것을 환영합니다!
 
-Thrax is a grammar extractor for machine translation. It takes word-aligned parallel sentences like this
+Thrax는 기계번역을 위한 문법 추출기입니다. 이와 같은 문장에서 단어-배열It takes word-aligned parallel sentences like this
 
 猫在桌子上。||| the cat is on the table . ||| 0-0 0-1 1-2 1-3 2-4 2-5 3-4 3-5 4-2 4-3 5-6
-
+0 1 2 3 4 5
 and turns them into context-free translation rules like this
+그리고 이를 문맥에 상관없는 번역 규칙으로 다음과 같이 바꿀수 있습니다.
 
 * [X] ||| 猫 ||| the cat
 * [X] ||| 桌子 ||| the table
@@ -12,9 +13,10 @@ and turns them into context-free translation rules like this
 * [X] ||| 在 [X] 上 ||| is on [X]
 
 These rules encode the ideas that the respective Chinese phrases are translations of "the cat" and "the table", and that "is on X" can be written in Chinese as "在 X' 上", as long as X' is a Chinese translation of X.
+이러한 규칙들은 중국어 구문들이 "the cat"과 "the table"을 대표한다는 생각을 구현한 것이며, "is on X"는 중국어로 "在 X' 上"로 쓰여질 수 있으며, X'는 중국어 X의 번역입니다.
 
-h3. [[Quickstart]]
+h3. [[빠른시작Quickstart]]
 
-h3. [[Feature functions]]
+h3. [[기능 함수들Feature functions]]
 
-h3. [[Instructions for qsub|qsub]]
+h3. [[gsub를 위한 안내Instructions for qsub|qsub]]
